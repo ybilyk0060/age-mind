@@ -1,6 +1,6 @@
-import { STUDIO } from './engine/specs-studio.js?v=fece68f-mx4v1q9j';
-import { GREEN } from './green-boxes.js?v=fece68f-mx4v1q9j';
-import { GREEN_STUDIO } from './engine/green-studio.js?v=fece68f-mx4v1q9j';
+import { STUDIO } from './engine/specs-studio.js?v=c9e4138-mx4wdqzu';
+import { GREEN } from './green-boxes.js?v=c9e4138-mx4wdqzu';
+import { GREEN_STUDIO } from './engine/green-studio.js?v=c9e4138-mx4wdqzu';
 // ЕДИНЫЕ НАСТРОЙКИ. Всё, что владелец может захотеть поменять без программиста, — здесь.
 
 export const CONFIG = {
@@ -276,6 +276,7 @@ CONFIG.brain = {
   // Своя копия функции подписки (тот же код, что sport-test-sub, из ветки brain-age): выкладки функции детских тестов её не задевают
   subFn: 'https://hcnlzndlivlojdqmzbgi.supabase.co/functions/v1/brain-test-sub',
   refundDays: 14,
+  guaranteeMinWeeks: 4, // гарантия возврата первого платежа только у планов на 4 и 12 недель; недельный без неё (Юрий, 01.12.2026)
   // Свой пиксель и ключ аналитики для этого сайта (null — как у остальных тестов)
-  support: null, // email поддержки на своём домене; null — общий CONFIG.seller.email
+  support: 'hello@age-mind.com', // email поддержки на своём домене (почта домена пересылается владельцу); null — общий CONFIG.seller.email
 };
