@@ -5,14 +5,14 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=bf1e5bb-mx4rtyno';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=bf1e5bb-mx4rtyno';
-import { track as trackRaw, state as visitor } from '../store.js?v=bf1e5bb-mx4rtyno';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=bf1e5bb-mx4rtyno';
-import * as subapi from '../subapi.js?v=bf1e5bb-mx4rtyno';
-import { UI, LANG_NAMES } from './texts.js?v=bf1e5bb-mx4rtyno';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn } from './scoring.js?v=bf1e5bb-mx4rtyno';
-import { play, META, TEST_TASKS } from './games.js?v=bf1e5bb-mx4rtyno';
+import { CONFIG } from '../config.js?v=12478b1-mx4s5bky';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=12478b1-mx4s5bky';
+import { track as trackRaw, state as visitor } from '../store.js?v=12478b1-mx4s5bky';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=12478b1-mx4s5bky';
+import * as subapi from '../subapi.js?v=12478b1-mx4s5bky';
+import { UI, LANG_NAMES } from './texts.js?v=12478b1-mx4s5bky';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn } from './scoring.js?v=12478b1-mx4s5bky';
+import { play, META, TEST_TASKS } from './games.js?v=12478b1-mx4s5bky';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -357,7 +357,7 @@ function offer(note = '') {
       if (!emailOk(email)) { emailEl.focus(); emailEl.scrollIntoView({ block: 'center' }); toast(P.emailBad); return; }
       if (btn.disabled) return;
       btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 4000); // двойное нажатие не создаёт два заказа
-      const p = planOf(st.plan), amount = PRICE[p.id], orderId = newOrderId(visitor.sid);
+      const p = planOf(st.plan), amount = PRICE[p.id], orderId = newOrderId(visitor.sid) + '-b'; // «-b» в конце: по нему сервер находит оплаченные заказы этого теста без подписки
       set({ email, orderId, orderAt: Date.now(), payAmount: amount, payPlan: p.id, waiver: needWithdrawal() });
       track('pay_click', { provider: LIVE ? payment.name : 'test', amount, plan: p.id, currency: CUR });
       if (!LIVE) return testPay(orderId);
