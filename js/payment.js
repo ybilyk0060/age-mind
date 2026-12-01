@@ -11,10 +11,10 @@
 //   2) подтверждение оплаты брать из серверного callback провайдера, а не из адреса возврата;
 //   3) поменять CONFIG.paymentProvider.
 
-import { CONFIG } from './config.js?v=c9e4138-mx4wdqzu';
-import { track } from './store.js?v=c9e4138-mx4wdqzu';
-import { adContext } from './analytics.js?v=c9e4138-mx4wdqzu';
-import { fnUrl } from './subapi.js?v=c9e4138-mx4wdqzu';
+import { CONFIG } from './config.js?v=856c23b-mx4xobut';
+import { track } from './store.js?v=856c23b-mx4xobut';
+import { adContext } from './analytics.js?v=856c23b-mx4xobut';
+import { fnUrl } from './subapi.js?v=856c23b-mx4xobut';
 
 const testProvider = {
   name: 'test',
