@@ -5,14 +5,14 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=f18beac-mx4qrtde';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=f18beac-mx4qrtde';
-import { track as trackRaw, state as visitor } from '../store.js?v=f18beac-mx4qrtde';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=f18beac-mx4qrtde';
-import * as subapi from '../subapi.js?v=f18beac-mx4qrtde';
-import { UI, LANG_NAMES } from './texts.js?v=f18beac-mx4qrtde';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn } from './scoring.js?v=f18beac-mx4qrtde';
-import { play, META, TEST_TASKS } from './games.js?v=f18beac-mx4qrtde';
+import { CONFIG } from '../config.js?v=bf1e5bb-mx4rtyno';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=bf1e5bb-mx4rtyno';
+import { track as trackRaw, state as visitor } from '../store.js?v=bf1e5bb-mx4rtyno';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=bf1e5bb-mx4rtyno';
+import * as subapi from '../subapi.js?v=bf1e5bb-mx4rtyno';
+import { UI, LANG_NAMES } from './texts.js?v=bf1e5bb-mx4rtyno';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn } from './scoring.js?v=bf1e5bb-mx4rtyno';
+import { play, META, TEST_TASKS } from './games.js?v=bf1e5bb-mx4rtyno';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -25,7 +25,9 @@ const FAST = LOCAL && (() => { try { if (params.get('fast')) sessionStorage.setI
 
 // --- Живой режим: только когда владелец включил и в Paddle заведены цены ---
 const IDS = (B.paddle && B.paddle.prices) || {};
-const LIVE = !!B.live && !!(IDS.USD && IDS.USD.w1 && IDS.USD.w4 && IDS.USD.w12) && CONFIG.paymentProvider === 'paddle';
+// На localhost всегда предпросмотр (сквозные тесты и разработка не трогают оплату и аналитику); живой режим там — только по ?live=1
+const LIVE = !!B.live && !!(IDS.USD && IDS.USD.w1 && IDS.USD.w4 && IDS.USD.w12) && CONFIG.paymentProvider === 'paddle' && (!LOCAL || params.get('live') === '1');
+if (B.subFn) subapi.useFn(B.subFn); // своя копия функции подписки (brain-test-sub)
 const SERVER = LIVE && subapi.subOn();
 
 // --- Язык: ?lang=…, затем сохранённый выбор, затем язык браузера, затем CONFIG.brain.defaultLang. В живом режиме открыты только языки

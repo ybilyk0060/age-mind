@@ -1,6 +1,6 @@
-import { STUDIO } from './engine/specs-studio.js?v=f18beac-mx4qrtde';
-import { GREEN } from './green-boxes.js?v=f18beac-mx4qrtde';
-import { GREEN_STUDIO } from './engine/green-studio.js?v=f18beac-mx4qrtde';
+import { STUDIO } from './engine/specs-studio.js?v=bf1e5bb-mx4rtyno';
+import { GREEN } from './green-boxes.js?v=bf1e5bb-mx4rtyno';
+import { GREEN_STUDIO } from './engine/green-studio.js?v=bf1e5bb-mx4rtyno';
 // ЕДИНЫЕ НАСТРОЙКИ. Всё, что владелец может захотеть поменять без программиста, — здесь.
 
 export const CONFIG = {
@@ -244,7 +244,7 @@ for (const [k, g] of Object.entries(GREEN_STUDIO)) if (CONFIG.exercises[k] && !C
 // Чтобы включить настоящие платежи: 1) завести в Paddle продукт и цены (3 плана × валюты) и вписать их id в paddle.prices;
 // 2) задеплоить серверные функции с поддержкой product = 'brain'; 3) поставить live: true. Решение — только за Юрием.
 CONFIG.brain = {
-  live: false,
+  live: true, // 01.12.2026, Юрий: «подключай к Paddle и давай пробовать». На localhost всегда предпросмотр.
   product: 'brain',
   plans: [{ id: 'w1', weeks: 1 }, { id: 'w4', weeks: 4 }, { id: 'w12', weeks: 12, best: true }],
   defaultPlan: 'w12',
@@ -262,8 +262,19 @@ CONFIG.brain = {
     NZD: { w1: 11.99, w4: 24.99, w12: 49.99 },
     CAD: { w1: 9.49, w4: 19.99, w12: 39.99 },
   },
-  // id цен Paddle (pri_…): по одной на план и валюту. Пока пусто — валюта без id платит в USD; без id USD живой режим не включится.
-  paddle: { prices: { USD: { w1: null, w4: null, w12: null }, GBP: { w1: null, w4: null, w12: null }, EUR: { w1: null, w4: null, w12: null }, AUD: { w1: null, w4: null, w12: null }, NZD: { w1: null, w4: null, w12: null }, CAD: { w1: null, w4: null, w12: null } } },
+  // id цен Paddle (продукт pro_01m8rxqtxhns5tx9pqta4twgme «Brain Age Test — training plan», заведены 01.12.2026):
+  // повторяющаяся цена на план и валюту, интервал 1 / 4 / 12 недель, налог включён в цену, количество 1.
+  // Валюта без id платит в USD; без id USD живой режим не включится.
+  paddle: { prices: {
+    USD: { w1: 'pri_01m8rxxqdaent36tvwe7kc7wc0', w4: 'pri_01m8rxxwgzy304w8m0b4pabvm0', w12: 'pri_01m8rxt3qba7bfmj094cq5yywm' },
+    GBP: { w1: 'pri_01m8rxyq6kbn652ja5z14b2kvk', w4: 'pri_01m8rxywawkxjmmm4v7haa3ceg', w12: 'pri_01m8rxz1dvsvxaj7w3pfps5f11' },
+    EUR: { w1: 'pri_01m8rxy1m6n3x6nvnxqv0cjz85', w4: 'pri_01m8rxy6wnqbdfc1jmajvwy87k', w12: 'pri_01m8rxwz4d1my1wqsfpxxjpsdf' },
+    AUD: { w1: 'pri_01m8rxz6fds26dmzgpxg66w79g', w4: 'pri_01m8rxzbjqs50dt8ej1y656cv8', w12: 'pri_01m8rxzgn31zzwvxqw20nf10en' },
+    NZD: { w1: 'pri_01m8ry00thwgndsvqj9vs68xxm', w4: 'pri_01m8ry05xmntr06e3p62xmr9xe', w12: 'pri_01m8ry0aydq7st73cxk0v9wgff' },
+    CAD: { w1: 'pri_01m8ry0g26bk5167z3z6nxzgy4', w4: 'pri_01m8ry0n6vg53kj594nar146cm', w12: 'pri_01m8ry0t73wa88d10nxnge1bbg' },
+  } },
+  // Своя копия функции подписки (тот же код, что sport-test-sub, из ветки brain-age): выкладки функции детских тестов её не задевают
+  subFn: 'https://hcnlzndlivlojdqmzbgi.supabase.co/functions/v1/brain-test-sub',
   refundDays: 14,
   // Свой пиксель и ключ аналитики для этого сайта (null — как у остальных тестов)
   support: null, // email поддержки на своём домене; null — общий CONFIG.seller.email

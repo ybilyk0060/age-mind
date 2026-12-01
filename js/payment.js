@@ -11,9 +11,10 @@
 //   2) подтверждение оплаты брать из серверного callback провайдера, а не из адреса возврата;
 //   3) поменять CONFIG.paymentProvider.
 
-import { CONFIG } from './config.js?v=f18beac-mx4qrtde';
-import { track } from './store.js?v=f18beac-mx4qrtde';
-import { adContext } from './analytics.js?v=f18beac-mx4qrtde';
+import { CONFIG } from './config.js?v=bf1e5bb-mx4rtyno';
+import { track } from './store.js?v=bf1e5bb-mx4rtyno';
+import { adContext } from './analytics.js?v=bf1e5bb-mx4rtyno';
+import { fnUrl } from './subapi.js?v=bf1e5bb-mx4rtyno';
 
 const testProvider = {
   name: 'test',
@@ -168,7 +169,7 @@ const paddleProvider = {
   async verify(orderId, tries = 15) {
     for (let i = 0; i < tries; i++) {
       try {
-        const r = await fetch(CONFIG.subFn, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'order', orderRef: orderId }) }).then((x) => x.json());
+        const r = await fetch(fnUrl(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'order', orderRef: orderId }) }).then((x) => x.json());
         if (r.paid) return true;
       } catch { /* повтор */ }
       await new Promise((res) => setTimeout(res, 2000));
