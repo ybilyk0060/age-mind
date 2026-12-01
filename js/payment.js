@@ -11,10 +11,10 @@
 //   2) подтверждение оплаты брать из серверного callback провайдера, а не из адреса возврата;
 //   3) поменять CONFIG.paymentProvider.
 
-import { CONFIG } from './config.js?v=12478b1-mx4s5bky';
-import { track } from './store.js?v=12478b1-mx4s5bky';
-import { adContext } from './analytics.js?v=12478b1-mx4s5bky';
-import { fnUrl } from './subapi.js?v=12478b1-mx4s5bky';
+import { CONFIG } from './config.js?v=fece68f-mx4v1q9j';
+import { track } from './store.js?v=fece68f-mx4v1q9j';
+import { adContext } from './analytics.js?v=fece68f-mx4v1q9j';
+import { fnUrl } from './subapi.js?v=fece68f-mx4v1q9j';
 
 const testProvider = {
   name: 'test',
@@ -39,10 +39,11 @@ const testProvider = {
 
 // WayForPay через функцию Supabase sport-test-pay: подпись и секрет — на сервере,
 // оплата подтверждается сервером (callback WayForPay + CHECK_STATUS), а не адресом возврата.
-// Без секретов функция работает на публичном тестовом мерчанте WayForPay (деньги не списываются).
+// ВНИМАНИЕ: публичный демо-мерчант WayForPay test_merch_n1 проводит НАСТОЯЩИЕ списания (инцидент 25.11.2026, 210 грн).
+// Без ключей своего мерчанта функция платёж не создаёт; провайдер включать только с ними.
 const wayforpayProvider = {
   name: 'wayforpay',
-  isTest: true, // уточняется ответом сервера (mode)
+  isTest: false, // настоящий провайдер: считаем платёж реальным
   async mode() {
     try { const r = await fetch(CONFIG.payFn).then((x) => x.json()); this.isTest = r.mode !== 'live'; return r.mode; } catch { return null; }
   },
@@ -100,7 +101,7 @@ export function loadPaddle(onEvent) {
 async function sha256(s) {
   try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); } catch { return ''; }
 }
-// Страна покупателя для окна Paddle (чтобы не спрашивать отдельным шагом): из языка браузера (en-US → US) или часового пояса
+// Страна по языку браузера (en-US → US) или часовому поясу: только пометка заказа для Meta (customData.country). В окно оплаты не передаётся.
 function country() {
   try {
     const m = /-([A-Z]{2})$/i.exec(navigator.language || ''); if (m) return m[1].toUpperCase();
@@ -154,7 +155,9 @@ const paddleProvider = {
       items: [{ priceId: pr.price, quantity: 1 }],
       // ?code=КОД — промокод Paddle применяется сам (проверочная покупка, партнёрские коды); иначе скидка первого платежа, пока идёт таймер
       ...disc,
-      ...(email ? { customer: { email, ...(country() ? { address: { countryCode: country() } } : {}) } } : {}),
+      // 01.12.2026: страну в окно оплаты не передаём, её определяет сам Paddle (по IP). Раньше брали регион из языка браузера:
+      // у немца с браузером en-US подставлялись США и поле ZIP, а код вроде RU Paddle отклонял с предупреждением.
+      ...(email ? { customer: { email } } : {}),
       // order_ref — связь с заказом; остальное — для покупки в Meta с сервера (Conversions API), email только в виде хеша
       // st_* — чтобы сервер сам создал подписку и отправил письмо, если покупатель закрыл вкладку до возврата на сайт (email Paddle и так получает)
       customData: { order_ref: orderId, ...adContext(), ...(em ? { em } : {}), ...(country() ? { country: country() } : {}),
