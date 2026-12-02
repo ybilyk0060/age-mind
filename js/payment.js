@@ -11,10 +11,10 @@
 //   2) подтверждение оплаты брать из серверного callback провайдера, а не из адреса возврата;
 //   3) поменять CONFIG.paymentProvider.
 
-import { CONFIG } from './config.js?v=a24693e-mx5vq2m8';
-import { track } from './store.js?v=a24693e-mx5vq2m8';
-import { adContext } from './analytics.js?v=a24693e-mx5vq2m8';
-import { fnUrl } from './subapi.js?v=a24693e-mx5vq2m8';
+import { CONFIG } from './config.js?v=2a92267-mx5wys2a';
+import { track } from './store.js?v=2a92267-mx5wys2a';
+import { adContext } from './analytics.js?v=2a92267-mx5wys2a';
+import { fnUrl } from './subapi.js?v=2a92267-mx5wys2a';
 
 const testProvider = {
   name: 'test',
@@ -126,7 +126,7 @@ const paddleProvider = {
   async startCheckout({ orderId, currency = 'USD', lang, email, discount, returnUrl, product, amount, regular, discountId, plan, remind, priceId }) {
     const C = CONFIG.paddleCheckout, pr0 = C && C.prices[currency];
     // plan 'once' (тест мышления, 30.11): разовая цена без подписки; её скидки колеса — свои (pr.once.wheel)
-    // priceId (тест «Возраст мозга», 01.12): цена плана передаётся прямо, скидок первого платежа у неё нет
+    // priceId (тест «Возраст мозга», 01.12): цена плана передаётся прямо; скидка первого платежа — только через discountId, пока идёт таймер (CONFIG.brain.deal)
     const pr = priceId ? { price: priceId, discount: null } : plan === 'once' ? pr0 && pr0.once && { price: pr0.once.price, discount: null } : pr0;
     if (!pr || !pr.price) throw new Error('no paddle price for ' + currency);
     const done = new URL(returnUrl); done.searchParams.set('pay', 'check'); done.searchParams.set('order', orderId);
