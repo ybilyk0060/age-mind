@@ -4,8 +4,8 @@
 // ничего не пишется в браузер, человек анонимен и не склеивается между визитами, записей сессий нет. Видео, точки тела и ответы о ребёнке наружу не уходят:
 // в события идут только имя шага, номер вопроса, ключ упражнения, сумма и валюта.
 
-import { CONFIG } from './config.js?v=2b78eb2-mx7g2bjs';
-import { T } from './i18n/index.js?v=2b78eb2-mx7g2bjs';
+import { CONFIG } from './config.js?v=53b1cc8-mx7ikx5j';
+import { T } from './i18n/index.js?v=53b1cc8-mx7ikx5j';
 
 const KEY = 'sporttest.consent';
 let consent = null;
