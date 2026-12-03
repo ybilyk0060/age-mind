@@ -5,14 +5,14 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=5e92cf6-mx7t1uav';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=5e92cf6-mx7t1uav';
-import { track as trackRaw, state as visitor } from '../store.js?v=5e92cf6-mx7t1uav';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=5e92cf6-mx7t1uav';
-import * as subapi from '../subapi.js?v=5e92cf6-mx7t1uav';
-import { UI, LANG_NAMES } from './texts.js?v=5e92cf6-mx7t1uav';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=5e92cf6-mx7t1uav';
-import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=5e92cf6-mx7t1uav';
+import { CONFIG } from '../config.js?v=5726072-mx82e4ut';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=5726072-mx82e4ut';
+import { track as trackRaw, state as visitor } from '../store.js?v=5726072-mx82e4ut';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=5726072-mx82e4ut';
+import * as subapi from '../subapi.js?v=5726072-mx82e4ut';
+import { UI, LANG_NAMES } from './texts.js?v=5726072-mx82e4ut';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=5726072-mx82e4ut';
+import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=5726072-mx82e4ut';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -152,15 +152,23 @@ function counterShow() {
   if (!CNT) return;
   fetch(CNT.url + 'brain_done_stats', { method: 'POST', headers: cntHead(), body: '{}' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
     if (!d || !(Number(d.total) >= (CNT.min || 0))) return;
-    app.querySelectorAll('[data-el=count]').forEach((el) => { el.textContent = '👥 ' + T.land.count(Number(d.total), Number(d.today) || 0); el.hidden = false; });
+    const today = Number(d.today) || 0, total = Number(d.total), C = T.land.cnt, fmt = (n) => n.toLocaleString(LANG);
+    app.querySelectorAll('[data-el=count]').forEach((el) => {
+      el.innerHTML = `<div class="live"><i></i>${esc(C.live)}</div><div class="nums"><div><b data-to="${today}">0</b><span>${esc(C.today)}</span></div><div><b data-to="${total}">0</b><span>${esc(C.total)}</span></div></div>`;
+      el.hidden = false;
+      // плавный счёт от 0 до настоящего числа (0,9 с)
+      const bs = el.querySelectorAll('b[data-to]'), t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); bs.forEach((b) => { b.textContent = fmt(Math.round(Number(b.dataset.to) * e)); }); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
   }).catch(() => {});
 }
 
 function landing() {
   set({ step: 'landing' }); setTimeout(counterShow, 0);
   screen(`${langSwitch()}<div class="hero">${ART}<span class="tag">${esc(T.land.kicker)}</span><h1>${esc(T.land.h1)}</h1><p class="promise">${esc(T.land.sub)}</p></div>
+    <div class="b-counter" data-el="count" hidden></div>
     <button class="btn" data-act="start">${esc(T.land.cta)}</button>
-    <p class="b-count" data-el="count" hidden></p>
     <ul class="b-facts">${T.land.facts.map(([b, t]) => `<li><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
     <p class="small muted center">${esc(T.land.note)}</p>
     <div class="grow"></div>
@@ -469,7 +477,7 @@ function paywall(note = '') {
   screen(`${previewBar()}${dealBox}${statsBox}<div class="b-age b-age-lock ph-no-capture"><span class="lbl">${esc(T.result.h)}</span><div class="num"><span class="q" aria-hidden="true">??</span><small>${esc(L.hidden)}</small></div><span class="real">🔒 ${esc(L.lockedNote)}</span></div>
     <div class="paywall" id="paywall"><h2>${esc(L.h)}</h2><p class="muted">${esc(L.lead)}</p>${note ? `<p class="err">${esc(note)}</p>` : ''}
     <ul class="points">${L.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    <p class="b-count" data-el="count" hidden></p>
+    <div class="b-counter" data-el="count" hidden></div>
     <h3 id="plans">${esc(L.plansH)}</h3>
     <div class="b-plans b-plans3${deal ? ' deal' : ''}" data-el="plans">${B.plans.map(card).join('')}</div>
     <div class="price-card no-disc">
