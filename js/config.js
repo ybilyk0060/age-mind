@@ -1,6 +1,6 @@
-import { STUDIO } from './engine/specs-studio.js?v=8aedc94-mx7e6uln';
-import { GREEN } from './green-boxes.js?v=8aedc94-mx7e6uln';
-import { GREEN_STUDIO } from './engine/green-studio.js?v=8aedc94-mx7e6uln';
+import { STUDIO } from './engine/specs-studio.js?v=fcd2e46-mx7f4h53';
+import { GREEN } from './green-boxes.js?v=fcd2e46-mx7f4h53';
+import { GREEN_STUDIO } from './engine/green-studio.js?v=fcd2e46-mx7f4h53';
 // ЕДИНЫЕ НАСТРОЙКИ. Всё, что владелец может захотеть поменять без программиста, — здесь.
 
 export const CONFIG = {
