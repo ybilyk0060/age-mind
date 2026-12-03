@@ -5,14 +5,14 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=1b43f49-mx7djwbi';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=1b43f49-mx7djwbi';
-import { track as trackRaw, state as visitor } from '../store.js?v=1b43f49-mx7djwbi';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=1b43f49-mx7djwbi';
-import * as subapi from '../subapi.js?v=1b43f49-mx7djwbi';
-import { UI, LANG_NAMES } from './texts.js?v=1b43f49-mx7djwbi';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=1b43f49-mx7djwbi';
-import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=1b43f49-mx7djwbi';
+import { CONFIG } from '../config.js?v=8aedc94-mx7e6uln';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=8aedc94-mx7e6uln';
+import { track as trackRaw, state as visitor } from '../store.js?v=8aedc94-mx7e6uln';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=8aedc94-mx7e6uln';
+import * as subapi from '../subapi.js?v=8aedc94-mx7e6uln';
+import { UI, LANG_NAMES } from './texts.js?v=8aedc94-mx7e6uln';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=8aedc94-mx7e6uln';
+import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=8aedc94-mx7e6uln';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -37,9 +37,12 @@ const LANGS = Object.keys(UI).filter((l) => !LIVE || (B.langs || ['en']).include
 const LANG_KEY = 'braintest.lang';
 function pickLang() {
   const ok = (l) => (l && LANGS.includes(l) ? l : null);
-  const q = ok(params.get('lang'));
+  // Русский на живом сайте — только по прямой ссылке ?lang=ru (для владельца): в переключателе его нет, страницы условий на русском нет
+  const okLink = (l) => ok(l) || (l === 'ru' && UI.ru ? 'ru' : null);
+  const q = okLink(params.get('lang'));
   let saved = null;
   try { if (q) localStorage.setItem(LANG_KEY, q); saved = localStorage.getItem(LANG_KEY); } catch { /* нет доступа */ }
+  if (saved === 'ru') return 'ru';
   // Язык браузера: первый из списка предпочтений, для которого есть перевод (de-AT → de, fr-CA → fr)
   const nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map((x) => String(x).slice(0, 2).toLowerCase()).map(ok).find(Boolean);
   return q || ok(saved) || nav || ok(B.defaultLang) || LANGS[0] || 'en';
