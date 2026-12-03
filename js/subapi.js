@@ -1,6 +1,6 @@
 // Подписка на сервере (функция Supabase sport-test-sub). Включается CONFIG.subServer после деплоя.
 // Без сервера всё работает как раньше — на устройстве.
-import { CONFIG } from './config.js?v=fcd2e46-mx7f4h53';
+import { CONFIG } from './config.js?v=2b78eb2-mx7g2bjs';
 
 // Адрес функции: общий CONFIG.subFn; тест «Возраст мозга» подставляет свой (useFn), чтобы выкладки функции детских тестов его не задевали
 let FN = CONFIG.subFn;
