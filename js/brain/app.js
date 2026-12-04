@@ -5,15 +5,15 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=4e9118b-mx8s88od';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=4e9118b-mx8s88od';
-import { track as trackRaw, state as visitor } from '../store.js?v=4e9118b-mx8s88od';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=4e9118b-mx8s88od';
-import * as subapi from '../subapi.js?v=4e9118b-mx8s88od';
-import { UI, LANG_NAMES } from './texts.js?v=4e9118b-mx8s88od';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=4e9118b-mx8s88od';
-import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=4e9118b-mx8s88od';
-import { PAY_ICONS } from './payicons.js?v=4e9118b-mx8s88od';
+import { CONFIG } from '../config.js?v=53d3cc0-mx8ztvfa';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=53d3cc0-mx8ztvfa';
+import { track as trackRaw, state as visitor } from '../store.js?v=53d3cc0-mx8ztvfa';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=53d3cc0-mx8ztvfa';
+import * as subapi from '../subapi.js?v=53d3cc0-mx8ztvfa';
+import { UI, LANG_NAMES } from './texts.js?v=53d3cc0-mx8ztvfa';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=53d3cc0-mx8ztvfa';
+import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=53d3cc0-mx8ztvfa';
+import { PAY_ICONS } from './payicons.js?v=53d3cc0-mx8ztvfa';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -170,12 +170,13 @@ function counterShow() {
 
 function landing() {
   set({ step: 'landing' }); setTimeout(counterShow, 0);
-  screen(`${langSwitch()}<div class="hero">${ART}<span class="tag">${esc(T.land.kicker)}</span><h1>${esc(T.land.h1)}</h1><p class="promise">${esc(T.land.sub)}</p></div>
+  screen(`${langSwitch()}<div class="hero">${ART}<span class="tag">${esc(T.land.kicker)}</span><h1>${esc(T.land.h1)}</h1>
+    <div class="b-pro"><span class="b-pro-ic" aria-hidden="true">🚀</span><div><b>${esc(T.land.pro.h)}</b><span>${esc(T.land.pro.sub)}</span></div></div>
+    <p class="promise">${esc(T.land.sub)}</p></div>
     <div class="b-counter" data-el="count" hidden></div>
     <button class="btn" data-act="start">${esc(T.land.cta)}</button>
-    <p class="b-pro">${esc(T.land.pro)}</p>
     <ul class="b-facts">${T.land.facts.map(([b, t]) => `<li><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
-    <p class="small muted center">${esc(T.land.note)}</p>
+    <p class="small muted center">${esc(T.land.pro.note)} ${esc(T.land.note)}</p>
     <div class="grow"></div>
     ${LIVE ? '' : `<details class="fold b-demo"><summary>${esc(T.demo.h)}</summary><p class="small muted">${esc(T.demo.lead)}</p>
       <button class="btn line" data-act="demo" data-k="result">${esc(T.demo.result)}</button><button class="btn line" data-act="demo" data-k="offer">${esc(T.demo.offer)}</button>
