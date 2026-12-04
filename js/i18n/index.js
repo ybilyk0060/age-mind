@@ -1,10 +1,10 @@
 // Языки. Основной — английский (рынки США, Канада, Великобритания, Австралия), немецкий — Германия и Австрия,
 // украинский — Украина. Выбор: ?lang=en|de|uk (запоминается), иначе язык браузера, иначе en.
-import en from './en.js?v=ccc4058-mx8pevhy';
-import de from './de.js?v=ccc4058-mx8pevhy';
-import uk from './uk.js?v=ccc4058-mx8pevhy';
-import { CONFIG } from '../config.js?v=ccc4058-mx8pevhy';
-import { STUDIO } from '../engine/specs-studio.js?v=ccc4058-mx8pevhy';
+import en from './en.js?v=f8ac431-mx8q39ag';
+import de from './de.js?v=f8ac431-mx8q39ag';
+import uk from './uk.js?v=f8ac431-mx8q39ag';
+import { CONFIG } from '../config.js?v=f8ac431-mx8q39ag';
+import { STUDIO } from '../engine/specs-studio.js?v=f8ac431-mx8q39ag';
 
 const ALL = { en, de, uk };
 // Только включённые в CONFIG.languages; первый в списке — язык по умолчанию

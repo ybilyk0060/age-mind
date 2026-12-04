@@ -5,14 +5,14 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=ccc4058-mx8pevhy';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=ccc4058-mx8pevhy';
-import { track as trackRaw, state as visitor } from '../store.js?v=ccc4058-mx8pevhy';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=ccc4058-mx8pevhy';
-import * as subapi from '../subapi.js?v=ccc4058-mx8pevhy';
-import { UI, LANG_NAMES } from './texts.js?v=ccc4058-mx8pevhy';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=ccc4058-mx8pevhy';
-import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=ccc4058-mx8pevhy';
+import { CONFIG } from '../config.js?v=f8ac431-mx8q39ag';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=f8ac431-mx8q39ag';
+import { track as trackRaw, state as visitor } from '../store.js?v=f8ac431-mx8q39ag';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=f8ac431-mx8q39ag';
+import * as subapi from '../subapi.js?v=f8ac431-mx8q39ag';
+import { UI, LANG_NAMES } from './texts.js?v=f8ac431-mx8q39ag';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=f8ac431-mx8q39ag';
+import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=f8ac431-mx8q39ag';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -134,7 +134,7 @@ function toast(text) {
 const cleanUrl = () => { try { history.replaceState(null, '', location.pathname); } catch { /* нет */ } };
 const pushHist = () => { try { history.pushState(null, ''); } catch { /* нет */ } };
 // Разовая покупка результата (plan 'once', 03.12.2026) открывает только результат; тренировки — подписка
-const ONCE = B.once && B.once.prices && B.once.ids ? B.once : null;
+const ONCE = B.once && B.once.enabled !== false && B.once.prices && B.once.ids ? B.once : null;
 const isOnce = () => !!(st.sub && st.sub.plan === 'once' && Date.now() < st.sub.paidUntil);
 const subActive = () => !!(st.sub && st.sub.plan !== 'once' && Date.now() < st.sub.paidUntil);
 const emailOk = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
