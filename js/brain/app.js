@@ -5,15 +5,15 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=53d3cc0-mx8ztvfa';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=53d3cc0-mx8ztvfa';
-import { track as trackRaw, state as visitor } from '../store.js?v=53d3cc0-mx8ztvfa';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=53d3cc0-mx8ztvfa';
-import * as subapi from '../subapi.js?v=53d3cc0-mx8ztvfa';
-import { UI, LANG_NAMES } from './texts.js?v=53d3cc0-mx8ztvfa';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=53d3cc0-mx8ztvfa';
-import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=53d3cc0-mx8ztvfa';
-import { PAY_ICONS } from './payicons.js?v=53d3cc0-mx8ztvfa';
+import { CONFIG } from '../config.js?v=a29c027-mxa9ox6d';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=a29c027-mxa9ox6d';
+import { track as trackRaw, state as visitor } from '../store.js?v=a29c027-mxa9ox6d';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=a29c027-mxa9ox6d';
+import * as subapi from '../subapi.js?v=a29c027-mxa9ox6d';
+import { UI, LANG_NAMES } from './texts.js?v=a29c027-mxa9ox6d';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=a29c027-mxa9ox6d';
+import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=a29c027-mxa9ox6d';
+import { PAY_ICONS } from './payicons.js?v=a29c027-mxa9ox6d';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -156,9 +156,9 @@ function counterShow() {
   if (!CNT) return;
   fetch(CNT.url + 'brain_done_stats', { method: 'POST', headers: cntHead(), body: '{}' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
     if (!d || !(Number(d.total) >= (CNT.min || 0))) return;
-    const today = Number(d.today) || 0, total = Number(d.total), C = T.land.cnt, fmt = (n) => n.toLocaleString(LANG);
+    const total = Number(d.total), C = T.land.cnt, fmt = (n) => n.toLocaleString(LANG);
     app.querySelectorAll('[data-el=count]').forEach((el) => {
-      el.innerHTML = `<div class="live"><i></i>${esc(C.live)}</div><div class="nums"><div><b data-to="${today}">0</b><span>${esc(C.today)}</span></div><div><b data-to="${total}">0</b><span>${esc(C.total)}</span></div></div>`;
+      el.innerHTML = `<div class="cnt1"><span class="cnt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.2 14.2c2.6-.2 4.4 1.4 4.8 4.3"/></svg></span><div class="cnt-txt"><b data-to="${total}">0</b><span>${esc(C.total)}</span></div><div class="live"><i></i>${esc(C.live)}</div></div>`;
       el.hidden = false;
       // плавный счёт от 0 до настоящего числа (0,9 с)
       const bs = el.querySelectorAll('b[data-to]'), t0 = performance.now();
