@@ -1,5 +1,5 @@
 // Юридическая страница теста «Возраст мозга»: реквизиты продавца и цены подставляются из js/config.js (одно место правды).
-import { CONFIG } from '../config.js?v=7cba106-mxau6sjp';
+import { CONFIG } from '../config.js?v=f3f8c40-mxbl9niv';
 const S = CONFIG.seller, B = CONFIG.brain;
 const email = B.support || S.email;
 const val = { name: S.nameEn, address: S.addressEn, rnokpp: S.rnokpp, email, edr: S.edrRecord.replace(' від ', ', '), refundDays: String(B.refundDays) };

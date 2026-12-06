@@ -5,15 +5,15 @@
 // аналитика и согласие на cookie (analytics.js). События идут с префиксом brain_. Состояние — braintest.v1.state, sid посетителя общий.
 // Режим предпросмотра (CONFIG.brain.live = false): оплата на тестовом экране, сервер и аналитика не трогаются.
 
-import { CONFIG } from '../config.js?v=7cba106-mxau6sjp';
-import { payment, newOrderId, loadPaddle } from '../payment.js?v=7cba106-mxau6sjp';
-import { track as trackRaw, state as visitor } from '../store.js?v=7cba106-mxau6sjp';
-import { initConsent, sendLead, screenView } from '../analytics.js?v=7cba106-mxau6sjp';
-import * as subapi from '../subapi.js?v=7cba106-mxau6sjp';
-import { UI, LANG_NAMES } from './texts.js?v=7cba106-mxau6sjp';
-import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=7cba106-mxau6sjp';
-import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=7cba106-mxau6sjp';
-import { PAY_ICONS } from './payicons.js?v=7cba106-mxau6sjp';
+import { CONFIG } from '../config.js?v=f3f8c40-mxbl9niv';
+import { payment, newOrderId, loadPaddle } from '../payment.js?v=f3f8c40-mxbl9niv';
+import { track as trackRaw, state as visitor } from '../store.js?v=f3f8c40-mxbl9niv';
+import { initConsent, sendLead, screenView } from '../analytics.js?v=f3f8c40-mxbl9niv';
+import * as subapi from '../subapi.js?v=f3f8c40-mxbl9niv';
+import { UI, LANG_NAMES } from './texts.js?v=f3f8c40-mxbl9niv';
+import { score, SKILLS, GAME_SKILL, dailyPlan, dayNumber, streak, retestDue, nextRetestIn, UNLOCK, weekOf, stageOf, isOpen, levelBoost } from './scoring.js?v=f3f8c40-mxbl9niv';
+import { play, META, TEST_TASKS, FULL_TEST_TASKS } from './games.js?v=f3f8c40-mxbl9niv';
+import { PAY_ICONS } from './payicons.js?v=f3f8c40-mxbl9niv';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
